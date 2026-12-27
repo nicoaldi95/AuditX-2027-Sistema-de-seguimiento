@@ -1,0 +1,692 @@
+<div [class.dark]="dark" [class.compact]="compact" class="shell">
+  @if (!user) {
+    <div class="login">
+      <form (ngSubmit)="sign()">
+        <div class="logo">Audit<span>X</span> <small>2027</small></div>
+        <h1>Accede a tu proyecto</h1>
+        <p>Seguimiento de la migración a Office.js</p>
+        <label
+          >Usuario<input
+            name="usuario"
+            autocomplete="username"
+            [(ngModel)]="name"
+            required
+        /></label>
+        <label
+          >Contraseña<input
+            type="password"
+            name="clave"
+            autocomplete="current-password"
+            [(ngModel)]="password"
+            required
+        /></label>
+        <button class="primary" [disabled]="busy">Iniciar sesión →</button>
+      </form>
+    </div>
+  } @else {
+    <aside>
+      <div class="logo">Audit<span>X</span> <small>2027</small></div>
+      <nav>
+        @for (tab of pages; track tab; let i = $index) {
+          <button (click)="go(tab)" [class.selected]="page === tab">
+            <span>0{{ i + 1 }}</span
+            >{{ tab }}
+          </button>
+        }
+        @if (admin) {
+          <button
+            [class.selected]="page === 'Administración'"
+            (click)="go('Administración')"
+          >
+            Administración
+          </button>
+        }
+      </nav>
+      <button (click)="sign(true)">Cerrar sesión</button>
+    </aside>
+    <main>
+      <header>
+        <button aria-label="Alternar menú" (click)="compact = !compact">
+          ☰
+        </button>
+        <h1>{{ page }}</h1>
+        <small
+          >{{ user.name }} · {{ admin ? "Administrador" : "Cliente" }}</small
+        >
+        <button (click)="theme()">
+          {{ dark ? "☀ Claro" : "☾ Oscuro" }}</button><button
+          (click)="refresh()"
+          aria-label="Actualizar"
+        >
+          ↻
+        </button>
+      </header>
+      @if (p) {
+        @if (page === "Resumen") {
+          <p>
+            {{ p.name }} ·
+            {{
+              p.updated
+                ? "Actualización " + (p.updated | date: "dd/MM/yyyy HH:mm")
+                : "Corte inicial " + p.cut
+            }}
+          </p>
+          <div class="grid">
+            <section class="hero">
+              <b>Avance general estimado</b>
+              <div class="number">{{ p.pct | number: "1.0-0" }}%</div>
+              <progress [value]="p.pct" max="100"></progress>
+              <p>Fase actual · {{ phase.name }} · {{ phase.pct }} %</p>
+            </section>
+            <section>
+              <small>PAQUETE ACTUAL</small>
+              <h2>{{ current.name }}</h2>
+              @if (current.count) {
+                <b
+                  >{{
+                    (100 * current.configured) / current.count | number: "1.0-0"
+                  }}
+                  % de cobertura</b
+                ><progress
+                  [value]="current.configured"
+                  [max]="current.count"
+                ></progress>
+              }
+              <small>Avance documentado · {{ current.pct }} %</small>
+              <p>
+                {{ current.configured }} de {{ current.count }} flujos
+                configurados
+              </p>
+              <button (click)="openPack(current.id)">Ver actividades →</button>
+            </section>
+          </div>
+          <section class="stats">
+            <div>
+              Completadas<b>{{ count("Completado") }}</b>
+            </div>
+            <div>
+              Pendientes<b>{{ count("Pendiente") }}</b>
+            </div>
+            <div>
+              En proceso<b>{{
+                count("En desarrollo") +
+                  count("En revisión") +
+                  count("En pruebas")
+              }}</b>
+            </div>
+            <div>
+              Bloqueadas<b>{{ count("Bloqueado") }}</b>
+            </div>
+          </section>
+          <section>
+            <h2>Avance por fase</h2>
+            <p>
+              Plan
+              {{
+                p.planned === null
+                  ? "sin fechas suficientes"
+                  : p.planned +
+                    " % · diferencia " +
+                    (p.pct - p.planned | number: "1.0-1") +
+                    " puntos"
+              }}
+              · La configuración de un botón no acredita su aprobación.
+            </p>
+            <div class="chart"><canvas id="chart"></canvas></div>
+          </section>
+          <div class="grid">
+            <section>
+              <small>ÚLTIMO CAMBIO</small>
+              <h3>{{ p.latest }}</h3>
+              <p>Próximo paso · {{ p.next }}</p>
+              <p>
+                Alcance · {{ p.buttons }} botones, {{ p.forms }} formularios,
+                {{ p.requirements }} requisitos y {{ p.ai }} funciones de IA.
+              </p>
+            </section>
+            <section>
+              <small>ENTREGA ESTIMADA</small>
+              <h2>{{ p.end || p.target }}</h2>
+              <p>Inicio · {{ p.start || "Por confirmar" }}</p>
+              <p>
+                {{ days(p.start, today) ?? "—" }} días transcurridos ·
+                {{ days(today, p.end) ?? "—" }} restantes
+              </p>
+            </section>
+          </div>
+        }
+        @for (
+          g of ["phases", "packages", "milestones"];
+          track g;
+          let i = $index
+        ) {
+          @if (
+            page === ["Fases", "Paquetes", "Cronograma"][i] ||
+            (page === "Resumen" && i === 2)
+          ) {
+            <section>
+              <header>
+                <h2>
+                  {{
+                    ["Fases del proyecto", "Paquetes funcionales", "Hitos"][i]
+                  }}
+                </h2>
+                @if (admin) {
+                  <button (click)="edit(g)">+ Agregar</button>
+                }
+              </header>
+              @for (r of p[g]; track r.id) {
+                <div class="entry">
+                  <div>
+                    <b>{{ r.name }}</b>
+                    @if (r.id === p.phase || r.id === p.package) {
+                      <small> ACTUAL</small>
+                    }
+                    <p>{{ r.note }}</p>
+                    <small
+                      >{{ r.window }} {{ r.owner }} {{ r.state }} {{ r.start }}
+                      {{ r.end }} {{ r.hours ? r.hours + " h previstas" : "" }}
+                      {{
+                        r.spent != null ? r.spent + " h ejecutadas" : ""
+                      }}</small
+                    >
+                    @if (i === 1) {
+                      <button (click)="openPack(r.id)">
+                        Actividades · {{ r.configured }}/{{
+                          r.count
+                        }}
+                        configuradas
+                      </button>
+                    }
+                  </div>
+                  @if (i !== 2) {
+                    <div>
+                      {{ r.pct }} % ·
+                      {{ r.manual != null ? "Manual" : "Automático"
+                      }}<progress max="100" [value]="r.pct"></progress>
+                    </div>
+                  }
+                  @if (admin) {
+                    <button (click)="edit(g, r)">Editar</button>
+                  }
+                </div>
+              }
+            </section>
+          }
+        }
+        @if (page === "Actividades") {
+          <section>
+            <div class="tools">
+              <input
+                placeholder="Buscar actividad"
+                [(ngModel)]="query"
+              /><select aria-label="Paquete" [(ngModel)]="pack">
+                <option value="">Todos los paquetes</option>
+                @for (r of p.packages; track r.id) {
+                  <option [value]="r.id">{{ r.name }}</option>
+                }
+              </select>
+              <select aria-label="Estado" [(ngModel)]="filter">
+                <option value="">Todos los estados</option>
+                @for (s of data.states; track s) {
+                  <option>{{ s }}</option>
+                }
+              </select>
+              <button (click)="board = !board">
+                {{ board ? "Tabla" : "Kanban" }}
+              </button>
+              @if (admin) {
+                <button (click)="edit('tasks')">+ Actividad</button>
+              }
+            </div>
+          </section>
+          @if (board) {
+            <div class="board">
+              @for (s of data.states; track s) {
+                <div (dragover)="$event.preventDefault()" (drop)="drop(s)">
+                  <h3>{{ s }}</h3>
+                  @for (r of tasks(s); track r.id) {
+                    <button
+                      [draggable]="admin"
+                      (dragstart)="drag = r"
+                      (dragend)="drag = null"
+                      (click)="admin && edit('tasks', r)"
+                    >
+                      {{ r.name }}
+                      <p>{{ r.level }}</p>
+                    </button>
+                  }
+                </div>
+              }
+            </div>
+          } @else {
+            <section class="scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Actividad</th>
+                    <th>Paquete</th>
+                    <th>Estado</th>
+                    <th>Validación</th>
+                    <th>Responsable</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (r of tasks(); track r.id) {
+                    <tr>
+                      <td>
+                        {{ r.name }}
+                        <p>{{ r.kind }} · {{ r.note }}</p>
+                        @if (r.commit) {
+                          <a [href]="r.commit" target="_blank" rel="noopener"
+                            >Commit</a
+                          >
+                        }
+                        @if (r.evidence) {
+                          <a [href]="r.evidence" target="_blank" rel="noopener"
+                            >Evidencia</a
+                          >
+                        }
+                      </td>
+                      <td>{{ find("packages", r.package)?.name }}</td>
+                      <td>{{ r.state }}</td>
+                      <td>{{ r.level }}</td>
+                      <td>{{ r.owner || "—" }}</td>
+                      <td>
+                        @if (admin) {
+                          <button (click)="edit('tasks', r)">Editar</button>
+                        }
+                      </td>
+                    </tr>
+                  } @empty {
+                    <tr>
+                      <td>Sin resultados</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </section>
+          }
+        }
+        @if (page === "Cronograma") {
+          <section>
+            <div class="tools">
+              <h2>Calendario</h2>
+              <select aria-label="Escala" [(ngModel)]="scale">
+                <option [ngValue]="7">Semanal</option>
+                <option [ngValue]="30">Mensual · 30 días</option>
+                <option [ngValue]="90">Trimestral · 90 días</option>
+              </select>
+            </div>
+            <p>
+              Fin estimado · {{ p.end || p.target }}. Proyección a ritmo
+              constante · {{ projection || "faltan datos de inicio o avance" }}.
+            </p>
+            <p>
+              Azul · plan / Verde · ejecución / Línea roja · hoy. Las filas sin
+              fechas quedan vacías.
+            </p>
+            <div class="scroll">
+              <div class="timeline" [style.width.px]="ticks.length * 110 + 210">
+                <i [style.left.px]="210 + pos(today)"></i>
+                <div class="axis">
+                  <b>Desde</b>
+                  @for (t of ticks; track t) {
+                    <span>{{ t }}</span>
+                  }
+                </div>
+                @for (r of gantt; track r.id) {
+                  <div class="axis">
+                    <b
+                      >{{ r.name }}
+                      @if (r.depends) {
+                        <br />Tras {{ dependency(r.depends) }}
+                      }
+                      @if (
+                        r.end &&
+                        r.end < today &&
+                        !r.finish &&
+                        r.state !== "Completado"
+                      ) {
+                        · Retraso
+                      }
+                    </b>
+                    @if (r.start) {
+                      <em
+                        [style.left.px]="210 + pos(r.start)"
+                        [style.width.px]="span(r.start, r.end)"
+                        [title]="r.start + ' — ' + (r.end || '')"
+                      ></em>
+                    }
+                    @if (r.actual) {
+                      <em
+                        class="real"
+                        [style.left.px]="210 + pos(r.actual)"
+                        [style.width.px]="span(r.actual, r.finish || today)"
+                        [title]="r.actual + ' — ' + (r.finish || today)"
+                      ></em>
+                    }
+                  </div>
+                }
+              </div>
+            </div>
+          </section>
+        }
+        @if (page === "Bitácora") {
+          @if (admin) {
+            <button class="primary" (click)="edit('journal')">
+              Registrar avance
+            </button>
+          }
+          @for (e of data.events; track $index) {
+            <section class="event">
+              <small
+                >{{ e.time | date: "dd/MM/yyyy HH:mm" }} · {{ e.author }} ·
+                {{ e.public ? "Visible al cliente" : "Privado" }}</small
+              >
+              <h3>{{ e.name }}</h3>
+              {{ e.phase }} {{ e.package }}
+              <p>{{ e.note }}</p>
+              @if (e.previous != null) {
+                <b>{{ e.previous }} % → {{ e.current ?? "—" }} %</b>
+              }
+              @if (e.commit) {
+                <a [href]="e.commit"> Commit</a>
+              }
+              @if (e.evidence) {
+                <a [href]="e.evidence"> Evidencia</a>
+              }
+            </section>
+          } @empty {
+            <section>Aún no hay actualizaciones visibles.</section>
+          }
+        }
+        @if (page === "GitHub") {
+          <a href="https://github.com/nicoaldi95/MenuPrueba"
+            >nicoaldi95 / MenuPrueba ↗</a
+          >
+          @for (
+            k of [
+              "Commits",
+              "Pull requests",
+              "Issues abiertos",
+              "Issues cerrados",
+            ];
+            track k
+          ) {
+            <section>
+              <h2>{{ k }}</h2>
+              @for (item of github?.[k]; track item.url) {
+                <p>
+                  <small>{{ item.date | date: "dd/MM/yyyy HH:mm" }}</small>
+                  <a [href]="item.url">{{ item.title }}</a>
+                </p>
+              } @empty {
+                Sin registros disponibles
+              }
+            </section>
+          }
+        }
+        @if (page === "Informes") {
+          <section>
+            <h2>Informe de seguimiento</h2>
+            <p>Estado actual del proyecto y bitácora del período en UTC.</p>
+            <div class="tools">
+              <button (click)="preset(7)">7 días</button
+              ><button (click)="preset(30)">30 días</button
+              ><label>Desde<input type="date" [(ngModel)]="from" /></label
+              ><label>Hasta<input type="date" [(ngModel)]="to" /></label>
+              @if (from && to && from <= to) {
+                @for (ext of ["pdf", "xlsx"]; track ext) {
+                  <a
+                    class="primary"
+                    [href]="report + ext + '?start=' + from + '&end=' + to"
+                    >Descargar {{ ext | uppercase }}</a
+                  >
+                }
+              }
+            </div>
+          </section>
+        }
+        @if (page === "Administración" && admin) {
+          <section>
+            <h2>Configuración del proyecto</h2>
+            <p>
+              Actualiza el alcance, las fechas y los elementos activos. Los
+              cambios en los datos del tablero son visibles al cliente.
+            </p>
+            <button (click)="edit('project', p)">Editar proyecto</button>
+            @for (
+              g of [
+                "Fases",
+                "Paquetes",
+                "Actividades",
+                "Cronograma",
+                "Bitácora",
+              ];
+              track g
+            ) {
+              <button (click)="go(g)">{{ g }}</button>
+            }
+          </section>
+          <section>
+            <header>
+              <h2>Usuarios</h2>
+              <button (click)="edit('users')">+ Usuario</button>
+            </header>
+            @for (u of data.users; track u.id) {
+              <div class="entry">
+                {{ u.name }} · {{ u.admin ? "Administrador" : "Cliente" }} ·
+                {{ u.enabled ? "Activo" : "Inactivo" }}
+                @if (user.id !== u.id) {
+                  <button (click)="edit('users', u)">Editar</button>
+                }
+              </div>
+            }
+          </section>
+        }
+      }
+    </main>
+  }
+  <dialog #modal>
+    <header>
+      <h2>
+        {{ row.id ? "Editar" : "Registrar" }} ·
+        {{ row.name || "Nuevo registro" }}
+      </h2>
+      <button (click)="modal.close()">Cerrar</button>
+    </header>
+    @if (admin && p && group) {
+      <label>Nombre o título<input [(ngModel)]="row.name" /></label>
+      @if (group === "users") {
+        <label
+          >Contraseña {{ row.id ? "(vacía para conservar)" : ""
+          }}<input type="password" [(ngModel)]="row.password" /></label
+        ><label
+          ><input type="checkbox" [(ngModel)]="row.admin" />
+          Administrador</label
+        ><label
+          ><input type="checkbox" [(ngModel)]="row.enabled" /> Activo</label
+        >
+      } @else {
+        @if (
+          group === "project" || group === "packages" || group === "journal"
+        ) {
+          <label
+            >Fase<select [(ngModel)]="row.phase">
+              @for (r of p.phases; track r.id) {
+                <option [value]="r.id">{{ r.name }}</option>
+              }
+            </select></label
+          >
+        }
+        @if (["project", "tasks", "journal"].includes(group)) {
+          <label
+            >Paquete<select [(ngModel)]="row.package">
+              @for (r of p.packages; track r.id) {
+                <option [value]="r.id">{{ r.name }}</option>
+              }
+            </select></label
+          >
+        }
+        @if (group === "project") {
+          @for (
+            k of [
+              "target",
+              "latest",
+              "next",
+              "buttons",
+              "forms",
+              "requirements",
+              "ai",
+            ];
+            track k;
+            let i = $index
+          ) {
+            <label
+              >{{
+                [
+                  "Entrega prevista",
+                  "Último cambio",
+                  "Próximo paso",
+                  "Botones",
+                  "Formularios",
+                  "Requisitos",
+                  "Funciones IA",
+                ][i]
+              }}
+              @if (i < 3) {
+                <input [(ngModel)]="row[k]" />
+              } @else {
+                <input type="number" [(ngModel)]="row[k]" />
+              }
+            </label>
+          }
+        }
+        @if (group !== "journal") {
+          <div class="grid">
+            <label
+              >Inicio previsto<input
+                type="date"
+                [(ngModel)]="row.start" /></label
+            ><label
+              >Fin previsto<input type="date" [(ngModel)]="row.end"
+            /></label>
+          </div>
+          @if (group !== "project") {
+            <div class="grid">
+              <label
+                >Inicio real<input
+                  type="date"
+                  [(ngModel)]="row.actual" /></label
+              ><label
+                >Fin real<input type="date" [(ngModel)]="row.finish"
+              /></label>
+            </div>
+            <label>Responsable<input [(ngModel)]="row.owner" /></label>
+            <label
+              >Estado<select [(ngModel)]="row.state">
+                @for (s of data.states; track s) {
+                  <option>{{ s }}</option>
+                }
+              </select></label
+            >
+            <label
+              >Depende de<select [(ngModel)]="row.depends">
+                <option value="">Ninguno</option>
+                @for (r of p[group]; track r.id) {
+                  @if (r.id !== row.id) {
+                    <option [value]="r.id">{{ r.name }}</option>
+                  }
+                }
+              </select></label
+            >
+            @if (group === "milestones") {
+              <label>Período estimado<input [(ngModel)]="row.window" /></label>
+            } @else {
+              <div class="grid">
+                <label
+                  >Horas previstas / peso<input
+                    type="number"
+                    [(ngModel)]="row.hours" /></label
+                ><label
+                  >Horas ejecutadas<input type="number" [(ngModel)]="row.spent"
+                /></label>
+              </div>
+            }
+            @if (group === "phases" || group === "packages") {
+              <label
+                >Avance manual % · vacío para automático<input
+                  type="number"
+                  min="0"
+                  max="100"
+                  [(ngModel)]="row.manual"
+              /></label>
+            }
+            @if (group === "tasks") {
+              <label
+                >Tipo<select [(ngModel)]="row.kind">
+                  @for (
+                    k of [
+                      "Botón",
+                      "Formulario",
+                      "Funcionalidad",
+                      "Enlace",
+                      "Riesgo",
+                    ];
+                    track k
+                  ) {
+                    <option>{{ k }}</option>
+                  }
+                </select></label
+              ><label
+                >Validación<select [(ngModel)]="row.level">
+                  @for (s of data.levels; track s) {
+                    <option>{{ s }}</option>
+                  }
+                </select></label
+              >
+            }
+            <label
+              >Observaciones visibles<textarea
+                [(ngModel)]="row.note"
+              ></textarea>
+            </label>
+          }
+        }
+        @if (group === "journal" || group === "tasks") {
+          <label>Enlace HTTPS al commit<input [(ngModel)]="row.commit" /></label
+          ><label
+            >Enlace HTTPS a evidencia<input [(ngModel)]="row.evidence"
+          /></label>
+        }
+        <label
+          >Descripción o justificación obligatoria<textarea
+            [(ngModel)]="reason"
+          ></textarea>
+        </label>
+        <label
+          ><input type="checkbox" [(ngModel)]="publish" /> Mostrar esta entrada
+          de bitácora al cliente</label
+        >
+        <p>La privacidad de la bitácora no oculta los campos del tablero.</p>
+      }
+      <div class="tools">
+        <button class="primary" [disabled]="busy" (click)="save()">
+          Guardar
+        </button>
+        @if (row.id && group !== "users") {
+          <button [disabled]="busy" (click)="save(true)">Eliminar</button>
+        }
+      </div>
+    }
+    <p role="alert">{{ error }}</p>
+  </dialog>
+  @if (error || message || busy) {
+    <div class="toast" role="status">
+      {{ busy ? "Cargando…" : error || message }}
+      <button (click)="error = message = ''">×</button>
+    </div>
+  }
+</div>

@@ -1,0 +1,598 @@
+{
+  "fecha": "2026-12-27",
+  "fase": 3,
+  "paquete": 3,
+  "ultimo": "BA-09 · Resumen de estatutos",
+  "siguiente": "Contrastar BA-09 con Excel y revisar BA-10.",
+  "fases": [
+    [
+      "Planeación",
+      160,
+      100,
+      "Se inventariaron 295 hojas, 356 módulos y 1.732 macros. Se definieron el alcance y la hoja de ruta."
+    ],
+    [
+      "Análisis",
+      200,
+      100,
+      "Se documentaron 56 requisitos funcionales. El cierre incluye supuestos que se deben validar al desarrollar los formularios."
+    ],
+    [
+      "Diseño",
+      200,
+      35,
+      "Arquitectura del núcleo, modelo de datos y visor de papeles. Queda por validar el rendimiento con el libro completo."
+    ],
+    [
+      "Implementación",
+      1040,
+      30,
+      "Migración de VBA a Office.js. Incluye el núcleo compartido, los 11 paquetes funcionales y las integraciones con Microsoft 365 e IA."
+    ],
+    [
+      "Pruebas",
+      200,
+      0,
+      "Comparar los cálculos con VBA en 20 a 30 casos reales, medir el rendimiento y realizar pruebas con usuarios."
+    ],
+    [
+      "Despliegue",
+      80,
+      0,
+      "Distribuir el complemento, gestionar la transición desde VBA y supervisar su funcionamiento."
+    ],
+    [
+      "Documentación",
+      80,
+      0,
+      "Entregar los manuales de usuario, instalación y mantenimiento."
+    ]
+  ],
+  "paquetes": [
+    [
+      "Monitoreo y control",
+      "Perfiles, tareas, alertas, cronograma y seguimiento de firmas."
+    ],
+    [
+      "Accesos",
+      "Firmas, sumarias, riesgos, hallazgos y documentos adjuntos."
+    ],
+    [
+      "Preplanificación",
+      "Aceptación y continuidad del cliente, acuerdos y responsabilidades del equipo."
+    ],
+    [
+      "Planificación",
+      "Conocimiento de la entidad, materialidad, ajustes contables y matrices de riesgo.",
+      72
+    ],
+    [
+      "Sustantivas",
+      "Procedimientos analíticos, muestreo y registro de hallazgos.",
+      150
+    ],
+    [
+      "Controles",
+      "Evaluación y documentación de los controles internos.",
+      7
+    ],
+    [
+      "Impuestos",
+      "Preparación y revisión de los papeles fiscales.",
+      4
+    ],
+    [
+      "Finalización",
+      "Lista de cierre y revisión de calidad del encargo."
+    ],
+    [
+      "Informes",
+      "Generación de reportes y consolidación de resultados."
+    ],
+    [
+      "Temas especiales",
+      "Papeles de trabajo para situaciones específicas.",
+      13
+    ],
+    [
+      "Herramientas y ayuda",
+      "Utilidades de Excel y asistencia contextual.",
+      25
+    ]
+  ],
+  "hitos": [
+    [
+      "Marzo – abril 2027",
+      "Piloto con usuarios",
+      "Probar los flujos principales en Excel y registrar observaciones."
+    ],
+    [
+      "Mayo 2027",
+      "Integración funcional",
+      "Verificar la comunicación entre paquetes, Microsoft 365 y los servicios de IA."
+    ],
+    [
+      "Junio – julio 2027",
+      "Entrega estable",
+      "Completar pruebas, resolver incidencias y entregar guías de uso."
+    ]
+  ],
+  "botones": [
+    [
+      [
+        "Usuarios y Perfiles",
+        "flujo"
+      ],
+      [
+        "Información del proyecto",
+        "flujo"
+      ],
+      [
+        "Crear otras empresas",
+        "flujo"
+      ],
+      [
+        "Configurar Empresa",
+        "flujo"
+      ],
+      [
+        "Carpeta OneDrive",
+        "flujo"
+      ],
+      [
+        "Personalizar Botones",
+        "flujo"
+      ],
+      [
+        "Cambiar logo de los papeles de trabajo",
+        "flujo"
+      ],
+      [
+        "Actualizar Información de los Papeles de Trabajo",
+        "flujo"
+      ],
+      [
+        "TI-Tiempo Invertido",
+        "flujo"
+      ],
+      [
+        "CR-Cronograma Auditoría",
+        "flujo"
+      ],
+      [
+        "Asignar Tareas",
+        "flujo"
+      ],
+      [
+        "Consultar y Responder Tareas",
+        "flujo"
+      ],
+      [
+        "Kanban de Tareas",
+        "flujo"
+      ],
+      [
+        "Dashboard de Tareas",
+        "flujo"
+      ],
+      [
+        "Índice de papeles de trabajo",
+        "flujo"
+      ],
+      [
+        "Dashboard del Proyecto",
+        "flujo"
+      ],
+      [
+        "Listado de Alertas",
+        "flujo"
+      ],
+      [
+        "Documentación de Alertas",
+        "flujo"
+      ],
+      [
+        "Registro de comunicaciones",
+        "flujo"
+      ],
+      [
+        "Estatus de Firmas PT",
+        "flujo"
+      ],
+      [
+        "Papeles pendientes de firma",
+        "flujo"
+      ],
+      [
+        "Papeles firmados",
+        "flujo"
+      ]
+    ],
+    [
+      [
+        "Firmar PT",
+        "flujo"
+      ],
+      [
+        "Historial del papel (quién y cómo)",
+        "flujo"
+      ],
+      [
+        "Comentarios PT",
+        "flujo"
+      ],
+      [
+        "Agregar Sumarias",
+        "flujo"
+      ],
+      [
+        "Configuración de Sumarias",
+        "flujo"
+      ],
+      [
+        "Adjuntar archivo / Registrar comunicación",
+        "flujo"
+      ],
+      [
+        "Generar PDF",
+        "flujo"
+      ],
+      [
+        "Asignar Nuevo Riesgo o Transacción Significativa",
+        "flujo"
+      ],
+      [
+        "Biblioteca de Riesgos",
+        "flujo"
+      ],
+      [
+        "Agregar un nuevo hallazgo",
+        "flujo"
+      ],
+      [
+        "Planes de acción",
+        "flujo"
+      ],
+      [
+        "Cargar proyecto de demostración",
+        "flujo"
+      ],
+      [
+        "Marcas de Auditoría",
+        "flujo"
+      ]
+    ],
+    [
+      [
+        "Guía Pre-Planificación",
+        "enlace"
+      ],
+      [
+        "AA-01 Cuestionario Aceptación del Cliente",
+        "flujo"
+      ],
+      [
+        "AA-02 Cuestionario Continuidad del Cliente",
+        "flujo"
+      ],
+      [
+        "AA-03 Verificación Compromisos del Equipo de Auditoría",
+        "flujo"
+      ],
+      [
+        "AA-04 Acuerdo de los términos del encargo de auditoría",
+        "flujo"
+      ],
+      [
+        "AA-05-1 Encargos Iniciales de Auditoría - Saldos de Apertura (NIA 510)",
+        "flujo"
+      ],
+      [
+        "AA-05-2 Programa de auditoría para saldos iniciales",
+        "flujo"
+      ],
+      [
+        "AA-06 Consulta: Base de Datos",
+        "flujo"
+      ],
+      [
+        "AA-07 Gestión de Calidad",
+        "flujo"
+      ],
+      [
+        "AA-08 Estructura del equipo de auditoría y asignación de responsabilidades",
+        "flujo"
+      ],
+      [
+        "AA-09 Otros Requerimientos",
+        "flujo"
+      ]
+    ],
+    [
+      [
+        "Guía Planificación",
+        "enlace"
+      ],
+      [
+        "BA-01 Actividades Preliminares",
+        "flujo"
+      ],
+      [
+        "BA-02-1 Alcance de la auditoría",
+        "flujo"
+      ],
+      [
+        "BA-02-2 Análisis del modelo de negocio",
+        "flujo"
+      ],
+      [
+        "BA-02-3 Industria y ambiente de la entidad",
+        "flujo"
+      ],
+      [
+        "BA-02-4 Políticas y prácticas contables",
+        "flujo"
+      ],
+      [
+        "BA-02-5 Modelo de negocio del cliente",
+        "flujo"
+      ],
+      [
+        "BA-02-6 Checklist sobre el entorno tributario",
+        "flujo"
+      ],
+      [
+        "BA-03-1 Discusión inicial",
+        "flujo"
+      ],
+      [
+        "BA-03-2 Discusión final",
+        "flujo"
+      ],
+      [
+        "BA-05 Resumen de actas",
+        "flujo"
+      ],
+      [
+        "BA-06 Resumen de contratos",
+        "flujo"
+      ],
+      [
+        "BA-07 Resumen de correspondencia",
+        "flujo"
+      ],
+      [
+        "BA-09 Resumen de los Estatutos de la Organización",
+        "flujo"
+      ],
+      [
+        "BA-10 Uso de trabajo por terceros",
+        "pendiente"
+      ],
+      [
+        "BA-12 Checklist Sistema de Control Interno",
+        "pendiente"
+      ],
+      [
+        "BA-13 Asuntos identificados en auditorías de años anteriores",
+        "pendiente"
+      ],
+      [
+        "BA-13 Otros Requerimientos",
+        "pendiente"
+      ],
+      [
+        "BA-08-1 Cuestionario de auditoría para el proceso de recursos humanos",
+        "pendiente"
+      ],
+      [
+        "BA-08-2 Cuestionario de auditoría para el proceso de compras",
+        "pendiente"
+      ],
+      [
+        "BA-08-3 Cuestionario de auditoría para el proceso de inventarios y logística",
+        "pendiente"
+      ],
+      [
+        "BA-08-4 Cuestionario de auditoría para el proceso de producción",
+        "pendiente"
+      ],
+      [
+        "BA-08-5 Cuestionario de auditoría para el proceso de tesorería",
+        "pendiente"
+      ],
+      [
+        "BA-08-6 Cuestionario de auditoría para el proceso contable",
+        "pendiente"
+      ],
+      [
+        "BA-08-7 Cuestionario de auditoría para el proceso de ventas o comercial",
+        "pendiente"
+      ],
+      [
+        "BA-08-8 Cuestionario de auditoría para el proceso de cartera",
+        "pendiente"
+      ],
+      [
+        "BA-08-9 Cuestionario de auditoría para el proceso de tecnología",
+        "pendiente"
+      ],
+      [
+        "BA-08-10 Cuestionario de auditoría para el proceso legal",
+        "pendiente"
+      ],
+      [
+        "BA-08-11 Cuestionario de auditoría para el proceso gestión de proyectos",
+        "pendiente"
+      ],
+      [
+        "BA-08-12 Cuestionario de auditoría para el proceso de publicidad",
+        "pendiente"
+      ],
+      [
+        "BA-08-13 Cuestionario de auditoría para la segunda linea",
+        "pendiente"
+      ],
+      [
+        "BA-08-14 Cuestionario de auditoría para la junta directiva",
+        "pendiente"
+      ],
+      [
+        "BA-08-15 Cuestionario de auditoría para la gerencia general",
+        "pendiente"
+      ],
+      [
+        "BA-08-16 Cuestionario de auditoría para el comité de auditoría",
+        "pendiente"
+      ],
+      [
+        "BA-11-2 Lista de chequeo fraude",
+        "pendiente"
+      ],
+      [
+        "BA-11-3 Respuesta a los riesgos de fraude identificados",
+        "pendiente"
+      ],
+      [
+        "BA-15 Modelo de estrategia",
+        "pendiente"
+      ],
+      [
+        "BB Revisión Analítica Inicial",
+        "pendiente"
+      ],
+      [
+        "BB-1 Revisión Analítica",
+        "pendiente"
+      ],
+      [
+        "BB-2 Indicadores Financieros - Analítica Inicial",
+        "pendiente"
+      ],
+      [
+        "BE-01 Evaluación de Organizaciones que prestan servicios a la entidad Auditada (NIA 402)",
+        "pendiente"
+      ],
+      [
+        "BE-02 Identificación y valoración de los riesgos de incorrección material (NIA 315)",
+        "pendiente"
+      ],
+      [
+        "BE-03 Consideraciones especiales - Auditorías de EEFF de grupos (NIA 600)",
+        "pendiente"
+      ],
+      [
+        "BD-01 Utilización del trabajo de los Auditores Internos (NIA 610)",
+        "pendiente"
+      ],
+      [
+        "BD-02 Checklist para conocer la función de auditoría interna de la entidad",
+        "pendiente"
+      ],
+      [
+        "BD-03 Evaluación de auditores internos",
+        "pendiente"
+      ],
+      [
+        "BG-01 Utilización del trabajo de un auditor experto (NIA 620)",
+        "pendiente"
+      ],
+      [
+        "BG-02 Evaluación de auditores expertos externos",
+        "pendiente"
+      ],
+      [
+        "BS-01 Evaluación de T.I.",
+        "pendiente"
+      ],
+      [
+        "BS-02 Comprensión general del ambiente informático",
+        "pendiente"
+      ],
+      [
+        "B-FRI Checklist factores de riesgos inherentes",
+        "pendiente"
+      ],
+      [
+        "MR-RN Matriz de riesgos de negocio",
+        "pendiente"
+      ],
+      [
+        "MR-TS M. de Transacciones significativas",
+        "pendiente"
+      ],
+      [
+        "MC-TS Mapa de calor - Transacciones significativas",
+        "pendiente"
+      ],
+      [
+        "MC-RN Mapa de calor - Riesgos de negocio",
+        "pendiente"
+      ],
+      [
+        "B-EP Otros asuntos del enfoque de auditoría planeado",
+        "pendiente"
+      ],
+      [
+        "BA-14 Asuntos y decisiones críticas",
+        "pendiente"
+      ],
+      [
+        "Presentación a la gerencia",
+        "pendiente"
+      ],
+      [
+        "HO-1 PESTEL",
+        "pendiente"
+      ],
+      [
+        "HO-2 FODA",
+        "pendiente"
+      ],
+      [
+        "HO-3 Balanced Scorecard",
+        "pendiente"
+      ],
+      [
+        "HO-4 5 Fuerzas de Porter",
+        "pendiente"
+      ],
+      [
+        "HO-5 Cadena de Valor",
+        "pendiente"
+      ],
+      [
+        "HO-6 BCG",
+        "pendiente"
+      ],
+      [
+        "HO-7-1 Principios del entorno de control",
+        "pendiente"
+      ],
+      [
+        "HO-7-2 Principios de Evaluación de riesgo",
+        "pendiente"
+      ],
+      [
+        "HO-7-3 Principios de Actividades de control",
+        "pendiente"
+      ],
+      [
+        "HO-7-4 Principios de Información y comunicación",
+        "pendiente"
+      ],
+      [
+        "HO-7-5 Principios de Seguimiento",
+        "pendiente"
+      ],
+      [
+        "BF Lista de chequeo de la planificación de la auditoría",
+        "pendiente"
+      ],
+      [
+        "Conclusión de la Planificación",
+        "pendiente"
+      ]
+    ]
+  ]
+}
